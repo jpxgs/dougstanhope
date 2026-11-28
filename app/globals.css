@@ -573,8 +573,7 @@ html.theme-night .stanhope-site mark,
 .intro-section__copy > p:first-child,
 .tour-card__copy > p:last-child,
 .podcast-copy__description,
-.bio-copy > p,
-.store-panel__copy > p:last-child {
+.bio-copy > p {
   color: var(--muted);
   font-size: 0.97rem;
   line-height: 1.8;
@@ -660,8 +659,7 @@ html.theme-night .stanhope-site mark,
 }
 
 .tour-card__copy h3,
-.podcast-copy h3,
-.store-panel__copy h3 {
+.podcast-copy h3 {
   margin: 12px 0 8px;
   color: var(--ink);
   font-family: var(--font-display);
@@ -980,32 +978,6 @@ html.theme-night .stanhope-site mark,
   padding-bottom: 78px;
 }
 
-.store-panel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-  padding: clamp(22px, 4vw, 42px);
-  background: var(--yellow);
-  color: #1d1c19;
-}
-
-.store-panel__copy .micro-label {
-  color: #80271f;
-}
-
-.store-panel__copy h3 {
-  margin-top: 8px;
-  color: #1d1c19;
-}
-
-.store-panel__copy > p:last-child {
-  max-width: 630px;
-  margin: 8px 0 0;
-  color: rgba(29, 28, 25, 0.78);
-  font-size: 0.84rem;
-}
-
 .social-links {
   display: flex;
   flex-wrap: wrap;
@@ -1213,8 +1185,7 @@ html.theme-night .stanhope-site mark,
   .intro-section__copy > p:first-child,
   .tour-card__copy > p:last-child,
   .podcast-copy__description,
-  .bio-copy > p,
-  .store-panel__copy > p:last-child {
+  .bio-copy > p {
     font-size: 0.9rem;
   }
 
@@ -1320,11 +1291,6 @@ html.theme-night .stanhope-site mark,
   .source-row > .text-link {
     grid-column: 2;
     grid-row: 2;
-  }
-
-  .store-panel {
-    align-items: flex-start;
-    flex-direction: column;
   }
 
   .site-footer__inner {
@@ -1529,86 +1495,6 @@ html.theme-night .stanhope-site mark,
   border-top: 1px solid var(--line);
 }
 
-.store-intro {
-  max-width: 62ch;
-  margin: -8px 0 28px;
-  color: var(--muted);
-  line-height: 1.65;
-}
-
-.store-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.store-card {
-  display: block;
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: inherit;
-  text-decoration: none;
-}
-
-.store-card > img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  padding: 12px;
-  object-fit: contain;
-  background: #fff;
-}
-
-.store-card__copy {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 16px;
-}
-
-.store-card h3 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.05rem, 1.5vw, 1.4rem);
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.store-card__price {
-  margin: 0;
-  color: var(--red);
-  font-weight: 800;
-}
-
-.store-card__action {
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
-.store-note {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-top: 22px;
-  padding: 18px 20px;
-  border-left: 4px solid var(--yellow);
-  background: var(--surface);
-}
-
-.store-note p {
-  max-width: 66ch;
-  margin: 0;
-  color: var(--muted);
-  line-height: 1.55;
-}
-
 .video-archive__heading {
   margin-bottom: 30px;
 }
@@ -1739,9 +1625,6 @@ html.theme-night .stanhope-site mark,
 }
 
 @media (max-width: 1024px) {
-  .store-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 
   .video-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1754,15 +1637,10 @@ html.theme-night .stanhope-site mark,
     grid-template-columns: 1fr;
   }
 
-  .store-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .video-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .store-note,
   .podcast-archive__heading {
     align-items: flex-start;
     flex-direction: column;
@@ -2057,14 +1935,6 @@ html.theme-night .stanhope-site mark,
 
   .episode-card__expanded > p {
     font-size: 0.8rem;
-  }
-
-  .store-card__copy {
-    padding: 11px;
-  }
-
-  .store-card h3 {
-    font-size: 1rem;
   }
 
   .video-grid {

@@ -6,7 +6,7 @@ import './globals.css'
 export const metadata: Metadata = {
   title: 'Doug Stanhope | Stand-up, Books, Podcast & Archive',
   description:
-    'A local archive of Doug Stanhope’s stand-up, books, podcast notes, merchandise catalog, and press history.',
+    'A local archive of Doug Stanhope’s stand-up, books, podcast notes, and press history.',
   generator: 'v0.app',
   icons: {
     icon: [

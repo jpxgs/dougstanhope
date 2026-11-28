@@ -7,7 +7,6 @@ import {
   podcastEpisodes,
   pressQuotes,
   standUpGroups,
-  storeProducts,
   tourYears,
 } from "./stanhope-content"
 import { persistTheme, themeFromDocument, THEME_STORAGE_KEY } from "../lib/theme"
@@ -23,7 +22,6 @@ const navItems = [
   { label: "Podcast", href: "#podcast" },
   { label: "Work", href: "#work" },
   { label: "Bio", href: "#bio" },
-  { label: "Store", href: "#store" },
 ]
 
 const podcastLinks = [
@@ -925,71 +923,6 @@ function SourcesSection() {
   )
 }
 
-function StoreSection() {
-  return (
-    <section
-      aria-labelledby="store-heading"
-      className="content-section content-section--lined"
-      id="store"
-    >
-      <div className="section-wrap">
-        <SectionHeading
-          id="store-heading"
-          label="LOCAL CATALOG"
-          number="06"
-          title={
-            <>
-              The <mark>store</mark>
-            </>
-          }
-        />
-        <p className="store-intro">
-          Product names, photos, and listed prices collected from the public
-          catalog. Availability can change.
-        </p>
-        <div className="store-grid">
-          {storeProducts.map((product) => (
-            <a
-              aria-label={`Shop ${product.name} at the official Stanhope Store`}
-              className="store-card"
-              href={product.href}
-              key={product.name}
-              rel="noreferrer"
-              target="_blank"
-            >
-              <img
-                alt=""
-                height="500"
-                loading="lazy"
-                src={product.image}
-                width="500"
-              />
-              <div className="store-card__copy">
-                <h3>{product.name}</h3>
-                <p className="store-card__price">{product.price}</p>
-                <span className="store-card__action">Shop at Stanhope Store ↗</span>
-              </div>
-            </a>
-          ))}
-        </div>
-        <div className="store-note">
-          <p>
-            The catalog points shoppers to eBay for additional listings and
-            international shipping. Confirm live inventory and pricing before
-            ordering.
-          </p>
-          <OutboundLink
-            className="button button--ink"
-            href="https://www.ebay.com/usr/stinkchicken"
-          >
-            Browse eBay listings
-          </OutboundLink>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 function FollowSection() {
   return (
     <section
@@ -1001,7 +934,7 @@ function FollowSection() {
         <SectionHeading
           id="follow-heading"
           label="SOCIAL / UPDATES"
-          number="07"
+          number="06"
           title={
             <>
               Follow <mark>along</mark>
@@ -1030,7 +963,7 @@ function SiteFooter() {
         <a className="wordmark wordmark--footer" href="#home">
           DOUG STANHOPE<span className="wordmark__period">.</span>
         </a>
-        <p>Local catalog of public pages. Playback and checkout remain on their platforms.</p>
+        <p>Local catalog of public pages. Playback remains on the original platforms.</p>
         <a className="back-to-top" href="#home">
           Back to top <span aria-hidden="true">↑</span>
         </a>
@@ -1075,7 +1008,6 @@ export function StanhopeSite() {
         <WorkSection />
         <BioSection />
         <SourcesSection />
-        <StoreSection />
         <FollowSection />
       </main>
       <SiteFooter />
