@@ -3,6 +3,11 @@ import type { Metadata, Viewport } from 'next'
 import { themeInitScript } from '../lib/theme'
 import './globals.css'
 
+// The site's public address. Used for the canonical URL and share previews.
+// Set SITE_URL in the hosting provider when the site moves to its own domain,
+// for example SITE_URL=https://www.dougstanhope.com
+const siteUrl = process.env.SITE_URL || 'https://dougstanhope.vercel.app'
+
 const siteTitle = 'Doug Stanhope | Stand-up, Books, Podcast & Archive'
 const siteDescription =
   'A local archive of Doug Stanhope’s stand-up, books, podcast notes, and press history.'
@@ -14,7 +19,7 @@ const shareImage = {
 }
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://dougstanhope.vercel.app'),
+  metadataBase: new URL(siteUrl),
   title: siteTitle,
   description: siteDescription,
   alternates: { canonical: '/' },
@@ -32,7 +37,6 @@ export const metadata: Metadata = {
     description: siteDescription,
     images: [shareImage],
   },
-  generator: 'v0.app',
   icons: {
     icon: [
       {
