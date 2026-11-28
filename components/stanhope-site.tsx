@@ -75,8 +75,8 @@ const workItems = [
     title: "The Dying of a Last Breed",
     description:
       "A 2020 stand-up special filmed at the Plaza Hotel & Casino in Las Vegas.",
-    action: "Watch / rental page",
-    href: "https://vimeo.com/ondemand/thedyingofalastbreed/414332091",
+    action: "Watch the full special",
+    href: "https://www.youtube.com/watch?v=AVcxfRBO4-M",
   },
   {
     number: "05",
@@ -277,10 +277,32 @@ function YouTubePlayer({ videoId }: { videoId: string }) {
 
 function VideoLightbox({ video, onClose }: { video: Clip; onClose: () => void }) {
   const closeRef = useRef<HTMLButtonElement>(null)
+  const dialogRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose()
+      if (event.key === "Escape") {
+        onClose()
+        return
+      }
+      if (event.key !== "Tab" || !dialogRef.current) return
+      const focusable = [
+        ...dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])',
+        ),
+      ]
+      if (focusable.length === 0) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      const active = document.activeElement
+      if (event.shiftKey && (active === first || !dialogRef.current.contains(active))) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && (active === last || !dialogRef.current.contains(active))) {
+        event.preventDefault()
+        first.focus()
+      }
     }
     document.addEventListener("keydown", onKey)
     const previousOverflow = document.body.style.overflow
@@ -289,6 +311,7 @@ function VideoLightbox({ video, onClose }: { video: Clip; onClose: () => void })
     return () => {
       document.removeEventListener("keydown", onKey)
       document.body.style.overflow = previousOverflow
+      if (opener?.isConnected) opener.focus({ preventScroll: true })
     }
   }, [onClose])
 
@@ -304,6 +327,7 @@ function VideoLightbox({ video, onClose }: { video: Clip; onClose: () => void })
         aria-label={video.title}
         aria-modal="true"
         className="video-lightbox__dialog"
+        ref={dialogRef}
         role="dialog"
       >
         <div className="video-lightbox__top">

@@ -3,10 +3,35 @@ import type { Metadata, Viewport } from 'next'
 import { themeInitScript } from '../lib/theme'
 import './globals.css'
 
+const siteTitle = 'Doug Stanhope | Stand-up, Books, Podcast & Archive'
+const siteDescription =
+  'A local archive of Doug Stanhope’s stand-up, books, podcast notes, and press history.'
+const shareImage = {
+  url: '/images/stanhope/hero.webp',
+  width: 1200,
+  height: 675,
+  alt: 'Doug Stanhope performing stand-up on stage',
+}
+
 export const metadata: Metadata = {
-  title: 'Doug Stanhope | Stand-up, Books, Podcast & Archive',
-  description:
-    'A local archive of Doug Stanhope’s stand-up, books, podcast notes, and press history.',
+  metadataBase: new URL('https://dougstanhope.vercel.app'),
+  title: siteTitle,
+  description: siteDescription,
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    url: '/',
+    siteName: 'Doug Stanhope',
+    title: siteTitle,
+    description: siteDescription,
+    images: [shareImage],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: siteTitle,
+    description: siteDescription,
+    images: [shareImage],
+  },
   generator: 'v0.app',
   icons: {
     icon: [

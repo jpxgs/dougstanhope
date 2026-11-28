@@ -1150,7 +1150,7 @@ html.theme-night .stanhope-site mark,
   }
 
   .hero__title {
-    font-size: clamp(4.9rem, 18vw, 7.4rem);
+    font-size: clamp(3.4rem, 20vw, 7.4rem);
   }
 
   .hero__description {
